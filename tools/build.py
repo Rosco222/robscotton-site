@@ -118,8 +118,9 @@ pages = {}
 # Splat covers: (image, title, book page on splatthecat.com; '' = the whole bookshelf). The address names match splatthecat.com's js/book-list.js.
 covers = [("cover-splat","Splat the Cat","splat-the-cat"),("cover-love-big","Love, Splat","love-splat"),("cover-scaredy","Scaredy-Cat, Splat!","scaredy-cat-splat"),("cover-merry","Merry Christmas, Splat","merry-christmas-splat"),("cover-secret-agent","Secret Agent Splat!","secret-agent-splat"),("cover-splish","Splish, Splash, Splat!","splish-splash-splat"),("cover-thankyou","Splat Says Thank You!","splat-says-thank-you"),("cover-show","Splat the Cat: On with the Show","on-with-the-show"),("cover-funny-valentine","Splat the Cat: Funny Valentine","funny-valentine"),("cover-storybook","Splat the Cat Storybook Collection",""),("cover-icr-1","Splat the Cat with a Bang and a Clang","splat-the-cat-with-a-bang-and-a-clang"),("cover-icr-2","Splat the Cat: The Rain Is a Pain","splat-the-cat-the-rain-is-a-pain"),("cover-icr-3","Back to School, Splat!","back-to-school-splat"),("cover-icr-4","Splat the Cat and the Duck with No Quack","splat-the-cat-and-the-duck-with-no-quack")]
 SPLAT_BOOKS = "https://splatthecat.com/books.html"
+SPLAT_PAGE = "https://splatthecat.com/books/"  # each Splat book has its own page there (splatthecat PR #157)
 def shelf_html(dark=True):
-    items = "".join(f'<a href="{SPLAT_BOOKS}{"#book=" + slug if slug else ""}" target="_blank" rel="noopener" title="{t}: see it on splatthecat.com"><img src="img/{n}-{M[n]["sizes"][0][0]}.webp" alt="{html.escape(t)}" width="{M[n]["w"]}" height="{M[n]["h"]}" loading="lazy"></a>' for n,t,slug in covers)
+    items = "".join(f'<a href="{SPLAT_PAGE + slug + "/" if slug else SPLAT_BOOKS}" target="_blank" rel="noopener" title="{t}: see it on splatthecat.com"><img src="img/{n}-{M[n]["sizes"][0][0]}.webp" alt="{html.escape(t)}" width="{M[n]["w"]}" height="{M[n]["h"]}" loading="lazy"></a>' for n,t,slug in covers)
     return f'<div class="shelf" aria-label="Splat the Cat books">{items}</div><div class="shelf-wood"></div>'
 
 # Musical notes that Splat sings out of the banner: (svg, colour, x drift, y drift, spin, size, delay)
@@ -275,7 +276,7 @@ SONGS = [
        lede="Splat’s first day at Cat School, with Seymour hiding in his lunchbox. Splat rides, wobbles and wiggles his way through a song of his own. Press play and let his tail do the rest.",
        book=dict(key="splat", title="Splat the Cat", img='<img src="img/book-splat-the-cat-300.webp" alt="Splat the Cat book cover" width="300" height="300" loading="lazy">',
                  s="Nervous about starting school and making friends, Splat hides his mouse companion Seymour in his lunchbox. Lessons begin well, but Seymour’s escape causes excitement among the other cats. With help from Mrs. Wimpydimple, Splat discovers that school can be welcoming, and that an unexpected friend has something valuable to offer.",
-                 href=f"{SPLAT}/books.html#book=splat-the-cat", link="See it in the Splat books catalogue", ext=True)),
+                 href="https://splatthecat.com/books/splat-the-cat/", link="More about this book on splatthecat.com", ext=True)),
   dict(id="whats-a-sheep-to-do", title="What’s a Sheep to Do?", cover="sheep-song-cover",
        alt="What’s a Sheep To Do?: Russell the Sheep in a striped nightcap, asleep on a branch with the owls and Frankie the frog", by="Rob Scotton's Russell the Sheep",
        src="audio/whats-a-sheep-to-do.mp3", kicker="Russell the Sheep", len="5:26",
