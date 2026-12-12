@@ -45,7 +45,12 @@ NAV = [("index.html","Books"),("splat.html","Splat the Cat"),("russell.html","Ru
 SITE_URL = "https://www.robscotton.com"   # change here if the site lives at another address
 SHOW_LICENSING = False   # licensing is hidden for now; set True to bring it back
 
+# Link-preview pictures (1200x630 JPEG, made by tools/make_share_images.js). Pages not listed use the default.
+SHARE_IMG = {"splat.html": "share-splat-1200.jpg", "russell.html": "share-russell-1200.jpg", "russells-story.html": "share-russell-1200.jpg", "max.html": "share-max-1200.jpg"}
+SHARE_ALT = {"share-splat-1200.jpg": "Splat the Cat by Rob Scotton", "share-russell-1200.jpg": "Russell the Sheep by Rob Scotton", "share-max-1200.jpg": "Max and Moonbean by Rob Scotton", "share-rob-scotton-1200.jpg": "Picture books by Rob Scotton: Splat the Cat, Russell the Sheep and Max and Moonbean"}
+
 def shell(file, title, desc, body, theme="#F6B51F", extra_head=""):
+    share = SHARE_IMG.get(file, "share-rob-scotton-1200.jpg")
     short = {"Splat the Cat":"Splat","Russell the Sheep":"Russell","Max and Moonbean":"Max &amp; Moonbean"}
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{h}"{cur if h==file or (h=="russell.html" and file=="russells-story.html") or (h=="songs.html" and file=="gramophone.html") else ""}>' + (f'<span class="full">{t}</span><span class="short" aria-hidden="true">{short[t]}</span>' if t in short else t) + '</a>' for h,t in NAV)
@@ -54,14 +59,19 @@ def shell(file, title, desc, body, theme="#F6B51F", extra_head=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title>
+<title>{html.escape(title, quote=False)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="theme-color" content="{theme}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE_URL}/{'' if file=='index.html' else file}">
-<meta property="og:image" content="{SITE_URL}/img/home-eyes-1200.webp">
+<meta property="og:image" content="{SITE_URL}/img/{share}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(SHARE_ALT[share])}">
+<meta property="og:site_name" content="Rob Scotton">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{SITE_URL}/{'' if file=='index.html' else file}">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,9 +115,11 @@ def shell(file, title, desc, body, theme="#F6B51F", extra_head=""):
 pages = {}
 
 # ================= HOME =================
-covers = [("cover-splat","Splat the Cat"),("cover-love-big","Love, Splat"),("cover-scaredy","Scaredy-Cat, Splat!"),("cover-merry","Merry Christmas, Splat"),("cover-secret-agent","Secret Agent Splat!"),("cover-splish","Splish, Splash, Splat!"),("cover-thankyou","Splat Says Thank You!"),("cover-show","Splat the Cat: On with the Show"),("cover-funny-valentine","Splat the Cat: Funny Valentine"),("cover-storybook","Splat the Cat Storybook Collection"),("cover-icr-1","I Can Read: Splat the Cat"),("cover-icr-2","I Can Read: Splat the Cat"),("cover-icr-3","I Can Read: Splat the Cat"),("cover-icr-4","I Can Read: Splat the Cat")]
+# Splat covers: (image, title, book page on splatthecat.com; '' = the whole bookshelf). The address names match splatthecat.com's js/book-list.js.
+covers = [("cover-splat","Splat the Cat","splat-the-cat"),("cover-love-big","Love, Splat","love-splat"),("cover-scaredy","Scaredy-Cat, Splat!","scaredy-cat-splat"),("cover-merry","Merry Christmas, Splat","merry-christmas-splat"),("cover-secret-agent","Secret Agent Splat!","secret-agent-splat"),("cover-splish","Splish, Splash, Splat!","splish-splash-splat"),("cover-thankyou","Splat Says Thank You!","splat-says-thank-you"),("cover-show","Splat the Cat: On with the Show","on-with-the-show"),("cover-funny-valentine","Splat the Cat: Funny Valentine","funny-valentine"),("cover-storybook","Splat the Cat Storybook Collection",""),("cover-icr-1","Splat the Cat with a Bang and a Clang","splat-the-cat-with-a-bang-and-a-clang"),("cover-icr-2","Splat the Cat: The Rain Is a Pain","splat-the-cat-the-rain-is-a-pain"),("cover-icr-3","Back to School, Splat!","back-to-school-splat"),("cover-icr-4","Splat the Cat and the Duck with No Quack","splat-the-cat-and-the-duck-with-no-quack")]
+SPLAT_BOOKS = "https://splatthecat.com/books.html"
 def shelf_html(dark=True):
-    items = "".join(f'<a href="{SPLAT}" target="_blank" rel="noopener" title="{t}: see it on splatthecat.com"><img src="img/{n}-{M[n]["sizes"][0][0]}.webp" alt="{html.escape(t)}" width="{M[n]["w"]}" height="{M[n]["h"]}" loading="lazy"></a>' for n,t in covers)
+    items = "".join(f'<a href="{SPLAT_BOOKS}{"#book=" + slug if slug else ""}" target="_blank" rel="noopener" title="{t}: see it on splatthecat.com"><img src="img/{n}-{M[n]["sizes"][0][0]}.webp" alt="{html.escape(t)}" width="{M[n]["w"]}" height="{M[n]["h"]}" loading="lazy"></a>' for n,t,slug in covers)
     return f'<div class="shelf" aria-label="Splat the Cat books">{items}</div><div class="shelf-wood"></div>'
 
 # Musical notes that Splat sings out of the banner: (svg, colour, x drift, y drift, spin, size, delay)
@@ -124,7 +136,7 @@ home = f'''
 <section class="hero" aria-label="Introduction">
   <div class="wrap">
     <div class="hero-copy">
-      <h1>Books<span class="dot" aria-hidden="true"></span></h1>
+      <h1><span class="kick">The picture books of Rob Scotton</span> <span class="word">Books<span class="dot" aria-hidden="true"></span></span></h1>
       <p class="lede">The picture-book worlds of Rob Scotton, home of a scruffy black cat called Splat, a sheep called Russell who cannot sleep, and a shy pup named Max who found a friend from the moon.</p>
       <div class="hero-actions">
         <a class="btn red" href="{SPLAT}" target="_blank" rel="noopener">Go to Splat's own website {EXT}</a>
@@ -222,7 +234,7 @@ home = f'''
   </div>
 </section>
 '''
-pages['index.html'] = shell('index.html', "Rob Scotton | Books", "The picture-book worlds of Rob Scotton: Splat the Cat, Russell the Sheep and Max and Moonbean. Home of the author and illustrator.", home)
+pages['index.html'] = shell('index.html', "Rob Scotton | Children's Author & Illustrator of Splat the Cat", "Discover the picture books of bestselling author and illustrator Rob Scotton, creator of Splat the Cat, Russell the Sheep and Max and Moonbean.", home)
 
 
 # ================= WHERE TO BUY =================

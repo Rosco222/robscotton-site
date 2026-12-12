@@ -123,6 +123,8 @@ figcaption{font-size:.9rem;color:var(--ink-2);margin-top:10px}
 .hero-copy{padding-bottom:clamp(36px,6vw,80px);align-self:center}
 .hero h1{font-size:clamp(4.6rem,15vw,12rem);line-height:.86;letter-spacing:-.03em;margin:0 0 .18em;position:relative;display:inline-block}
 .hero h1 .dot{position:absolute;right:-.14em;bottom:.08em;width:.26em;height:.26em;background:var(--red);border-radius:50%;transform-origin:center;animation:dot-pop .6s var(--bounce) 1.3s both}
+.hero h1 .word{position:relative;display:inline-block}
+.hero h1 .kick{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,.6vw + .9rem,1.3rem);letter-spacing:0;line-height:1.2;color:var(--red);margin:0 0 .5em}
 .hero .lede{max-width:34ch;color:var(--ink)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hero-stage{position:relative;height:clamp(300px,52vw,620px);align-self:end}
