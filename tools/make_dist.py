@@ -18,7 +18,9 @@ for f in PAGES + ['assets/site.css', 'assets/site.js']:
         if os.path.isfile(p): need.add(p)
 for p in sorted(need):
     os.makedirs(os.path.join(OUT, os.path.dirname(p)), exist_ok=True); shutil.copy2(p, os.path.join(OUT, p))
-open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n')
+# robots.txt blocks AI training crawlers (Rob, 12 Dec 2026): keep the hand-written one if it is here.
+if os.path.isfile('robots.txt'): shutil.copy2('robots.txt', os.path.join(OUT, 'robots.txt'))
+else: open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n')
 urls = ''.join(f'  <url><loc>{SITE_URL}/{"" if p == "index.html" else p}</loc></url>\n' for p in PAGES if p != '404.html')
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 for t in ['build.py', 'make_images.py', 'make_activities.py', 'make_dist.py']:
